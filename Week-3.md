@@ -1,11 +1,18 @@
 # Week 3
 
-## Data transformatie
-We hebben de 
+## Data transformation
+This week we have transformed the data from the dataset to make it work in our tree map visualisation. We transformed it so that we can see each working member of parliament throughout different years. This is how we did it.
 
+### First we change the property name `Naam (Uit personen))` to `Naam`
+
+First we get the data in JSON format and save it to the variable `data`.
 ``` javascript
         const data = await d3.json('TweedeKamer_perioden.json');
+```
+`data` contains an array with objects of all members of the parliament throughout the year. 
 
+We iterate over the data to change the name.
+``` javascript
         // Iterate through each object in the array
         for (var i = 0; i < data.length; i++) {
             if ('Naam (Uit personen))' in data[i]) {
@@ -19,3 +26,39 @@ We hebben de
         const groupedDataBeginjaar = d3.group(data, (d) => d['Beginjaar']);
 
 ```
+We iterate over the data and create a new property called `Naam` and assign to it the value of `Naam (Uit personen))`. Then we delete the old property `Naam (Uit personen))`
+
+### Group data by `Beginjaar`
+To get data that is sorted by year, we group the data by `Beginjaar`, this shows when a certain member of parliament has **started** working in the parliament. (later we will compare it to their `Eindjaar`)
+
+To do this quickly, we use D3 `.group()` method. 
+`.group()` takes in a few parameters: array with objects, 1 (or more) function(s). It returns a internMap that sorts the array with objects depending on a property defined in the function. In this case we use it to sort `data`.
+
+```javascript
+const groupedDataBeginjaar = d3.group(data, (d) => d['Beginjaar']);
+```
+Here we use the `.group()` method and give `data` as a argument. The second argument is a function to group the data based on the property `Beginjaar`. The `.group()` method takes in all the unique values of `Beginjaar` and sorts all the objects based on it. We save the result to the variable `groupedDataBeginjaar`.
+This is what it returns:
+<img width="366" alt="Screenshot 2024-01-09 at 22 32 45" src="https://github.com/spacejump3/tweedekamer-datavisualisatie/assets/112821013/50d4c845-9a37-42d8-bace-d4b9f9239d39">
+
+
+### Convert internMap to Array
+Because we can't use array methods on an internMap, we convert the internMap to an Array.
+
+```javascript
+// Convert the map to an array of objects and sort by Beginjaar
+        const sortedResultBeginjaar = Array.from(
+            groupedDataBeginjaar,
+            ([beginYear, persons]) => {
+                return {
+                    Beginjaar: parseInt(beginYear, 10),
+                    Persons: persons,
+                };
+            }
+        ).sort((a, b) => a.Beginjaar - b.Beginjaar);
+```
+We use `Array.from()` method to convert it to an array. And create an array with objects with properties `Beginjaar` and `Persons`. Then we sort the years from ascending order. 
+
+
+
+
