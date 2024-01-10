@@ -1,1 +1,1 @@
-Stephan Sierra Perdomo | Yeliz Ünlü | Michelle de Boer (c) 2024
+Stephan Sierra Perdomo | Yeliz Ünlü | Michelle de Boer &copy; 2024
