@@ -1,4 +1,4 @@
-# Week 3
+# Week 1
 
 ## Data transformation
 This week we have transformed the data from the dataset to make it work in our tree map visualisation. We transformed it so that we can see each working member of parliament throughout different years. This is how we did it.
