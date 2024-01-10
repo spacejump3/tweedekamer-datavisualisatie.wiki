@@ -1,1 +1,1 @@
-Welcome to the tweedekamer-datavisualisatie wiki!
+Welcome to the tweedekamer-datavisualisatie wiki! On this page you can find our progress on the development phase of this project. We will have three weeks of development since we started developing in the third week. In each week we will log our progress and explain what we have done in that week. Happy reading!
