@@ -1,6 +1,6 @@
 # Week 1
 
-## Data transformation
+## Data transformation (tuesday 09-01-2024)
 This week we have transformed the data from the dataset to make it work in our tree map visualisation. We transformed it so that we can see each working member of parliament throughout different years. This is how we did it.
 
 ### First we change the property name `Naam (Uit personen))` to `Naam`
@@ -58,6 +58,10 @@ Because we can't use array methods on an internMap, we convert the internMap to 
         ).sort((a, b) => a.Beginjaar - b.Beginjaar);
 ```
 We use `Array.from()` method to convert it to an array. And create an array with objects with properties `Beginjaar` and `Persons`. Then we sort the years from ascending order. 
+
+## Further transformation and treemap (wednesday 10-01-2024)
+
+
 
 
 
