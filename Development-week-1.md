@@ -59,6 +59,48 @@ Because we can't use array methods on an internMap, we convert the internMap to 
 ```
 We use `Array.from()` method to convert it to an array. And create an array with objects with properties `Beginjaar` and `Persons`. Then we sort the years from ascending order. 
 
+### Calculate members active years by `Beginjaar` and `Eindjaar`
+Now we have to calculate which persons where active members in the parliaments in which year. We do this by comparing the `Beginjaar` to the `Eindjaar` and everything in between are their active years that has to be saved in a new array with objects.
+
+```javascript
+ let accumulatedPersons = [];
+        const finalResult = sortedResultBeginjaar.map(
+            ({ Beginjaar, Persons }) => {
+                // Include persons with starting year equal to the current year
+                const personsFromCurrentYear = Persons.filter((person) => {
+                    return parseInt(person['Beginjaar'], 10) === Beginjaar;
+                });
+```
+Here we first make a empty array named `accumulatedPersons` which will later hold all the people that are currently still active in the parliament each year. We start to iterate over `sortedResultBeginjaar` which will take a object as parameter that has the properties `Beginjaar` and `Persons`. `Beginjaar` is always a string and `Persons` is an array that holds objects of the members of the parliaments that started that year. We use `.filter()` to make sure that the `Beginjaar` of each person is the same as `Beginjaar` and turn it into a number. This returns an array with objects all the members with the same `Beginjaar`. We save this array with objects to the variable `personsFromCurrentYear`.
+
+We add the `personsFromCurrentYear` to the array `accumulatedPersons`. 
+```javascript
+// Add persons from the current year
+                accumulatedPersons = accumulatedPersons.concat(
+                    personsFromCurrentYear
+                );
+```
+
+We return an object with the property `Beginjaar` and `Persons`
+
+```javascript
+return {
+                    Beginjaar,
+                    Persons: accumulatedPersons.slice(), // Copy the accumulatedPersons array to avoid reference issues
+                }
+```
+To the `Persons` property we give it the value of `accumulatedPersons`. We have saved this object to `finalResult`.
+
+When we iterate over the entire `sortedResultBeginjaar` again, we get a new `Beginjaar`. `accumulatedPersons` holds all the people of the previous year. We compare the new `Beginjaar` to last years members `Eindjaar` in `accumulatedPersons` and check all the members who's end year isn't met and reassign this to `accumulatedPersons`. When the `Beginjaar` is the same as `Eindjaar` then that means this member does not work anymore in this year and should not be included anymore in `accumulatedPersons`.
+
+```javascript
+// Include persons from previous years if their ending year is equal to or later than the current year
+                accumulatedPersons = accumulatedPersons.filter((person) => {
+                    return parseInt(person['Eindjaar'], 10) >= Beginjaar;
+                });
+```
+
+
 ## Further transformation and start of d3.js treemap (wednesday 10-01-2024)
 
 ```javascript
