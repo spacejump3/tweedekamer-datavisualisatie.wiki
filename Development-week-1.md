@@ -114,3 +114,55 @@ When we iterate over the entire `sortedResultBeginjaar` again, we get a new `Beg
 ```
 
 We add another group ```Beginmaand```. We do this to make the groupings a bit more detailed so that you are able to see persons in the parliament in each month instead of each year. We also made sure the years are first grouped in increments of 16 years. This purely done from a UX standpoint, because it would be overwhelming to see 205 squares representing a year all at once.
+
+### Treemap
+After we have transformed all the data and saved it in `finalResult`. We can now use this data to create a treemap. 
+A treemap in d3 uses a couple of things.
+* **Create a hierarchy**
+
+In order to create a hierarchy we must use the `.hierarchy()` method. This method takes in an object. To create a hierarchy we nest objects and must give them the property name `children`
+
+* **Choose a layout**
+
+Hierarchy can be used with different types of layout like treemap, sunburst, packed circles etc. We have to use the right method for the layout we want to create. (in this case a treemap)
+
+
+
+To start creating a treemap we first set the dimensions of the treemap.
+
+```javascript
+        const widthTreemap = 2000;
+        const heightTreemap = 1000;
+```
+
+We then call `d3.hierarchy()` to create a hierarchy of our data and save it to variable `root`
+
+```javascript
+const root = d3.hierarchy(finalResult);
+        root.sum((d) => d.value);
+```
+Here we later call `.sum()` to sum up the property that needs to be counted in order to create the right size of the rectangles in our treemap. In this case we use sum to the `d.value` in our data. Each person in our dataset has the value of 1. Now d3 can use this to calculate the percentage of the whole for each square in our treemap.
+
+Now we choose a layout. Since we make a treemap we use the `.treemap()` layout and set the size of the treemap. After that we call layout and pass in our hierarchy as an argument.
+
+```javascript
+        const layout = d3.treemap().size([widthTreemap, heightTreemap]);
+
+        layout(root);
+```
+Here we use `d3.treemap()` to create a treemap layout and set the size with `.size()` that takes in an array that sets the width and height of the treemap. In this case we saved the width and the height in the variables `widthTreemap` and `heightTreemap` and pass this in as arguments. We save this to the variable `layout`.
+We then call `layout` and pass in our hierarchy saved in variable `root` as argument.
+
+#### Create visualisation
+To create the actual visualisation we first create the x and y scales.
+```javascript
+        const xScale = d3.scaleLinear().range([0, widthTreemap]);
+
+        const yScale = d3.scaleLinear().range([0, heightTreemap]);
+```
+We save each scale to a variable `xScale` and `yScale` and set the `.range()` to the width and the height of the treemap. (we do not set the `.domain() yet)
+
+We now create a function where our visualisation is going to happen. We call this function `createTreemap`. 
+
+
+
