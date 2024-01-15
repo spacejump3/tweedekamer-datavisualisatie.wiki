@@ -200,12 +200,7 @@ Next we create our treemap by adding rectangles and giving each rectangle the ri
                 .attr("height", function (d) {
                     return yScale(d.y1) - yScale(d.y0);
                 })
-                .on("click", (e, d) => {
-                    d3.selectAll("g").remove();
-                    xScale.domain([d.x0, d.x1]);
-                    yScale.domain([d.y0, d.y1]);
-                    createTreemap(d.children);
-                });
+                
 ...
 ```
 In this code we `.append()` `rect` element to each created `g` element. We add some styling to the rectangles and change position of each `rect` with `.attr()` `x` and `y`. 
@@ -223,7 +218,21 @@ We can use this to set the following attributes: the `x` to `d.x0`, `y` to `d.y0
 
 When the user clicks on a rectangle, we want the new treemap to take the full size of the screen like the previous treemap. To do this we use the `xScale` and `yScale` for all the attribute `x`, `y`, `width` and `height` (like you can see in the code above).
 
-Lastly to make it clickable we added a `.on( 'click', {...})`, so when the user clicks on a rectangle in the treemap, the following happens: 
+### Make it clickable
+Lastly to make it clickable we added a `.on( 'click', {...})`
+```javascript
+        const createTreemap = (data) => {
+...
+                .on("click", (e, d) => {
+                    d3.selectAll("g").remove();
+                    xScale.domain([d.x0, d.x1]);
+                    yScale.domain([d.y0, d.y1]);
+                    createTreemap(d.children);
+                });
+...
+```
+
+when the user clicks on a rectangle in the treemap, the following happens: 
 * All the `g` elements will be removed
 * xScale and yScale get a `.domain()` which is set to the dimensions of the clicked element. (in other words, it's set to the parent of the children)
 * the function `createTreemap(d.children)` is called and takes as argument the children of the clicked element. A new treemap will be created based on the children of the clicked element/rectangle.
