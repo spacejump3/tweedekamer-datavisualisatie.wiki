@@ -2,6 +2,8 @@
 * [Home](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki)
 * [Data transformation](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Data-transformation)
 * [Treemap](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Treemap)
+* [Show layers underneath treemap](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Show-layers-under-treemap) 
+
 
 ## Week 2
 * [Labels](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Labels)
