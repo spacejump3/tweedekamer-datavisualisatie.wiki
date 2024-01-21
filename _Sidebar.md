@@ -4,5 +4,6 @@
 * [Treemap](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Treemap)
 
 ## Week 2
+* [Labels](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Labels)
 * [Breadcrumbs](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Breadcrumbs)
 
