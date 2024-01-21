@@ -101,6 +101,24 @@ When we iterate over the entire `sortedResultBeginjaar` again, we get a new `Beg
 ```
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Further transformation and start of d3.js treemap (wednesday 10-01-2024)
 
 ```javascript
