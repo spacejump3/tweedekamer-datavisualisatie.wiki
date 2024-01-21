@@ -77,8 +77,9 @@ We do the same thing to `groupedDataEndyear`
 * Same thing we have done to `groupedDataEndyear`. 
 * We save the result to `sortEndYear`
 
+Moving on to the hardest part... 
 ### Merge `sortBeginyear` and `sortEndYear` together
-Now that we have both arrays of `sortBeginyear` and `sortEndYear`, the next step is to merge these two together so for example, 1815 september needs to contain both members that begin and leave that month. Currently they are seperated. To do that we map through both these arrays and create one new big array. 
+Now that we have both arrays of `sortBeginyear` and `sortEndYear`, the next step is to merge these two together so for example, 1815 september needs to contain both members that begin and leave that month. Currently they are separated. To do that we map through both these arrays and create one new big array. 
 
 We do this by mapping through `sortBeginyear` and add `sortEndYear` where the year and month are the same.
 
