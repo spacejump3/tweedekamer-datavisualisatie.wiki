@@ -6,4 +6,7 @@
 ## Week 2
 * [Labels](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Labels)
 * [Breadcrumbs](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Breadcrumbs)
+* [Data transformation 2](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Data-tranformation-2)
+
+
 
