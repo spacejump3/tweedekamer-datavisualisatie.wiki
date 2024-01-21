@@ -1,4 +1,4 @@
-To show some of the layers underneath the treemap we have created a function. This function handles the clicks and the new data that must be shown for the new treemap. This function gets called AFTER someaone has clicked on a rectangle in the treemap
+To show some of the layers underneath the treemap we have created a function. This function handles the clicks and the new data that must be shown for the new treemap. This function gets called AFTER someone has clicked on a rectangle in the treemap
 
 ```javascript
         // get new data when new treemap is about to be created
