@@ -97,3 +97,14 @@ When we iterate over the entire `sortedResultBeginjaar` again, we get a new `Beg
                     return parseInt(person['Eindjaar'], 10) >= Beginjaar;
                 });
 ```
+
+
+### Further transforming data
+        // Group by Beginjaar and Beginmaand
+        const groupedData = d3.group(
+            data,
+            (d) => Math.floor((parseInt(d['Beginjaar'], 10) - 1815) / 16), // Group every 16 years starting from 1815
+            (d) => d['Beginjaar'],
+            (d) => d['Beginmaand']
+        );
+We add another group Beginmaand. We do this to make the groupings a bit more detailed so that you are able to see persons in the parliament in each month instead of each year. We also made sure the years are first grouped in increments of 16 years. This purely done from a UX standpoint, because it would be overwhelming to see 205 squares representing a year all at once.
