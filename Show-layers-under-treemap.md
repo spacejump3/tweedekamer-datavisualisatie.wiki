@@ -27,4 +27,5 @@ To show some of the layers underneath the treemap we have created a function. Th
 * When we are at the first treemap (the range of years) we do not show the layers underneath. We do this because loading all the data to the page at this stage will slow down the page a lot. And it's a lot of rectangles.
 * the `d.depth ==== 0` stands for the first treemap with range of years. We only show the `d.children` with this treemap. 
 * Everything else gets the `d.descendants()`. Which shows everything.
+* A variable called `topLayer` gets reassigned the minimum available depth in the `newData`. This shows what the top layer of the treemap is
 * Then the `createTreemap()` gets called with the `newData`
