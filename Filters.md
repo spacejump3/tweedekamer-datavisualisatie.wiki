@@ -6,7 +6,7 @@ first we add 2 filters in the html that the user can click on, so that we can wr
 <input type="radio" name="filter" id="geslachtFilter" value="fractie" checked><label for="geslachtFilter">Geslacht</label>
 <input type="radio" name="filter" id="fractieFilter" value="fractie"><label for="fractieFilter">Fractie</label>
 ```
-* We use 2 radio buttons with both an id of `geslachtFilter` and `fractieFilter`. Each will handle it's on filter type.
+* We use 2 radio buttons with both an id of `geslachtFilter` and `fractieFilter`. Each will handle it's own filter type.
 
 We now have to find a way that when a user clicks on 1 of these button, something needs to happen. 
 
@@ -65,7 +65,7 @@ To make the right filter work, we create this function to create and visualize i
 ```
 * We create the `filterFunction()` function which takes in a parameter called `filterType`. This will be a string of the type of filter that the user has clicked on. 
 * We create a group with `d3.group()` which will return all the unique values that the `d[filterType]` will generate. 
-* then we create a color scheme using d3 built-in color schemes. We use 2 of them because 1 doesn't have as many colors in them for our filter. 
+* then we create a color scheme using d3 built-in color schemes. We use 2 of them because 1 doesn't have as many colors in them for our filters. 
 
 * Now we create a color scale for our function. We want each unique value to have it's own color. We use `valuesFilter` in our `.domain()`. Domain takes in all the available unique values and assign to it the colors given in `.range()`
 * In the range we give it our colorscheme called `extendedColors`
@@ -73,9 +73,18 @@ To make the right filter work, we create this function to create and visualize i
 Next we visualize this created color scheme in our treemap.
 * We select all the `rect` elements in our treemap and and change the attribute `fill`
 * We get the `d` value of each rect and look which of the rect has a depth of 4 (rectangles of the members)
-* To all the members we apply our `colorScale()` to the `d.data[filterType]`. So that the right color is given tot the rectangles. 
+* To all the members we apply our `colorScale()` to the `d.data[filterType]`. So that the right color is given to the rectangles. 
 * If the depth is 1 (rectangles of the range of years) the fill should be `red`
 * If it has any other depth it should return `transparent`
+
+The filter must still be on after the user clicks on the treemap and a new treemap is being created. To do this we also called these functions in the `updateTreemap()` 
+
+```javascript
+        const updateTreemap = (d) => {
+...
+            const filterType = checkFilter();
+            filterFunction(filterType);
+```
 
 ### What it looks like so far
 Geslacht filter:
