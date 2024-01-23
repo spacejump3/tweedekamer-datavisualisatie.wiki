@@ -13,3 +13,4 @@
 ## Week 3
 * [Filters](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Filters)
 * [Legenda](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Legenda)
+* [Styling](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Styling)
