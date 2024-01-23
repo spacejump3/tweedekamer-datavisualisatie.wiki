@@ -86,6 +86,8 @@ The filter must still be on after the user clicks on the treemap and a new treem
             filterFunction(filterType);
 ```
 
+A problem that we faced is that we noticed that sometimes when you click on a rectangle and a new treemap is being created the colors of the treemap of that same value changes too. This could be a little confusing to the user and might feel like you suddenly look at a different fractie. We haven't figured out why this happens and how to stop it from happening. Unfortunately we didn't have enough time to figure it out so we accepted it for what it is and would have looked into in if we had more time. 
+
 ### What it looks like so far
 Geslacht filter:
 
