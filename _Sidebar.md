@@ -10,5 +10,5 @@
 * [Breadcrumbs](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Breadcrumbs)
 * [Data transformation 2](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Data-tranformation-2)
 
-
-
+## Week 3
+* [Filters](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Labels)
