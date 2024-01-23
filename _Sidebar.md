@@ -11,4 +11,4 @@
 * [Data transformation 2](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Data-tranformation-2)
 
 ## Week 3
-* [Filters](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Labels)
+* [Filters](https://github.com/spacejump3/tweedekamer-datavisualisatie/wiki/Filters)
